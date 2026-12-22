@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f5ef">
+<title>PetCare — For the love of pets</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5ef;color:#193b30;font-family:Arial,sans-serif}
+header{padding:19px 6%;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:27px;font-weight:800;letter-spacing:-1.5px}
+.logo span{color:#86a77d}
+.actions{display:flex;gap:19px;font-size:20px}
+.search{margin:0 6% 18px;background:white;border:1px solid #e6e7de;padding:13px 17px;border-radius:30px;display:flex;gap:10px}
+.search input{border:0;outline:0;width:100%;font-size:14px;background:transparent}
+main{padding:0 6% 100px}
+.hero{background:#e5eadc;border-radius:24px;overflow:hidden;position:relative;min-height:330px;display:flex;align-items:center}
+.heroText{padding:27px;width:60%;z-index:1}
+.eyebrow{font-size:11px;letter-spacing:2px;font-weight:bold;color:#64806a}
+h1{font-size:clamp(32px,7vw,48px);line-height:1.05;margin:13px 0}
+.hero p{font-size:14px;line-height:1.6;color:#52675a}
+.shop{background:#193b30;color:white;border:0;padding:14px 20px;border-radius:30px;font-weight:bold;margin-top:8px}
+.hero img{position:absolute;right:-20px;bottom:0;width:48%;height:100%;object-fit:cover;object-position:center;border-radius:50% 0 0 0}
+.section{display:flex;justify-content:space-between;align-items:center;margin:30px 0 16px}
+h2{font-size:21px;margin:0}
+.section small{color:#69806f}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.cat{background:white;border-radius:16px;text-align:center;padding:12px 4px;cursor:pointer;border:1px solid #ededdf}
+.cat img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.cat span{display:block;font-size:12px;font-weight:bold;margin-top:9px}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.product{background:white;border-radius:18px;padding:10px;position:relative}
+.product img{width:100%;height:145px;object-fit:cover;border-radius:13px;background:#f1f0e9}
+.product h3{font-size:14px;margin:11px 0 5px}
+.product p{font-size:11px;color:#819087;margin:0 0 10px}
+.price{font-weight:bold;font-size:16px}
+.add{background:#193b30;color:white;border:0;border-radius:10px;padding:10px;width:100%;margin-top:10px}
+.heart{position:absolute;right:17px;top:17px;background:white;border:0;border-radius:50%;width:34px;height:34px;font-size:17px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;padding:13px 5%;display:flex;justify-content:space-around;box-shadow:0 -3px 20px #0000000c}
+nav button{background:none;border:0;color:#193b30;font-size:12px}
+@media(min-width:700px){main{max-width:1100px;margin:auto}.products{grid-template-columns:repeat(4,1fr)}.hero{min-height:420px}.categories{grid-template-columns:repeat(4,120px)}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">petcare<span>.</span></div>
+<div class="actions"><span>♡</span><span onclick="showCart()">🛍️ <b id="count">0</b></span></div>
+</header>
+<div class="search">⌕ <input id="search" placeholder="Search food, toys, accessories..." oninput="render()"></div>
+<main>
+<section class="hero">
+<div class="heroText">
+<div class="eyebrow">A LITTLE MORE LOVE</div>
+<h1>For the love<br>of pets.</h1>
+<p>Discover everyday essentials for your happiest companions.</p>
+<button class="shop" onclick="document.getElementById('popular').scrollIntoView({behavior:'smooth'})">Shop collection →</button>
+</div>
+<img src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=700" alt="Golden retriever">
+</section>
+<div class="section"><h2>Shop by category</h2><small>Explore all →</small></div>
+<div class="categories">
+<div class="cat" onclick="filter('Dog')"><img src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=300"><span>Dogs</span></div>
+<div class="cat" onclick="filter('Cat')"><img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=300"><span>Cats</span></div>
+<div class="cat" onclick="filter('Bird')"><img src="https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=300"><span>Birds</span></div>
+<div class="cat" onclick="filter('Fish')"><img src="https://images.unsplash.com/photo-1524704654690-b56c05c78a00?w=300"><span>Fish</span></div>
+</div>
+<div class="section" id="popular"><h2>Popular picks</h2><small>Made for happy pets</small></div>
+<div class="products" id="products"></div>
+</main>
+<nav>
+<button onclick="filter('All')">⌂<br>Home</button>
+<button onclick="document.getElementById('popular').scrollIntoView({behavior:'smooth'})">▦<br>Shop</button>
+<button onclick="showCart()">♡<br>Cart (<span id="navcount">0</span>)</button>
+</nav>
+<script>
+const items=[
+{name:"Everyday Dog Food",cat:"Dog",price:499,desc:"Nutritious daily meal",img:"https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=500"},
+{name:"Chew & Play Toy",cat:"Dog",price:199,desc:"Playtime favourite",img:"https://images.unsplash.com/photo-1535294435445-d7249524ef2e?w=500"},
+{name:"Premium Cat Food",cat:"Cat",price:399,desc:"Tasty everyday nutrition",img:"https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=500"},
+{name:"Cat Play Toy",cat:"Cat",price:149,desc:"Fun for curious cats",img:"https://images.unsplash.com/photo-1545249390-6bdfa286032f?w=500"},
+{name:"Bird Seed Mix",cat:"Bird",price:129,desc:"Daily bird feed",img:"https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=500"},
+{name:"Bird Perch",cat:"Bird",price:299,desc:"A comfy resting place",img:"https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=500"},
+{name:"Fish Food",cat:"Fish",price:199,desc:"Everyday fish nutrition",img:"https://images.unsplash.com/photo-1524704654690-b56c05c78a00?w=500"},
+{name:"Aquarium Decor",cat:"Fish",price:299,desc:"A beautiful aquarium",img:"https://images.unsplash.com/photo-1524704654690-b56c05c78a00?w=500"}
+];
+let category="All",cart=[];
+function filter(c){category=c;render();document.getElementById('popular').scrollIntoView({behavior:'smooth'})}
+function render(){
+let q=document.getElementById('search').value.toLowerCase();
+let data=items.filter(p=>(category==='All'||p.cat===category)&&p.name.toLowerCase().includes(q));
+document.getElementById('products').innerHTML=data.map(p=>`
+<div class="product">
+<button class="heart" onclick="this.textContent=this.textContent==='♡'?'♥':'♡'">♡</button>
+<img src="${p.img}" alt="${p.name}">
+<h3>${p.name}</h3><p>${p.desc}</p>
+<div class="price">₹${p.price}</div>
+<button class="add" onclick="add('${p.name}')">Add to bag +</button>
+</div>`).join('')||'<p>No products found.</p>';
+}
+function add(name){
+cart.push(items.find(p=>p.name===name));
+document.getElementById('count').textContent=cart.length;
+document.getElementById('navcount').textContent=cart.length;
+}
+function showCart(){
+alert(cart.length?cart.map(p=>p.name+' — ₹'+p.price).join('\n')+'\n\nTotal: ₹'+cart.reduce((s,p)=>s+p.price,0):'Your shopping bag is empty.');
+}
+render();
+</script>
+</body>
+</html>
